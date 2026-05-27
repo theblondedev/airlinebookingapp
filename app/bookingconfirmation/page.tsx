@@ -1,4 +1,6 @@
 "use client";
+import { Suspense, useEffect, useState } from "react";
+
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -17,7 +19,7 @@ interface BookingDetails {
   lastname: string;
   email: string;
 }
-export default function BookingConfirmation() {
+function BookingConfirmation() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const [booking, setBooking] = useState<BookingDetails | null>(null);
@@ -89,5 +91,12 @@ export default function BookingConfirmation() {
       </div>
     </div>
        </div>
+  );
+}
+export default function Page() {
+  return (
+    <Suspense fallback={<p className="p-5">Loading confirmation...</p>}>
+      <BookingConfirmation />
+    </Suspense>
   );
 }

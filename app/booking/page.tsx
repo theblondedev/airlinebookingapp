@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Container, Card, Button, Navbar, Nav } from "react-bootstrap";
 import BookButton from "@/components/BookButton";
 import FlightOption from "@/components/FlightOption";
+import { Suspense } from "react";
+
 
 interface FlightEntry {
   _id: string;
@@ -33,7 +35,7 @@ interface Passenger {
 
 
 
-export default function BookingPage() {
+function BookingPage() {
   const searchParams = useSearchParams();
   const orig = searchParams.get("orig") ?? "";
   const dest = searchParams.get("dest") ?? "";
@@ -217,5 +219,12 @@ export default function BookingPage() {
         )}
       </Container>
     </div>
+  );
+}
+export default function Page() {
+  return (
+    <Suspense fallback={<p className="p-5">Loading...</p>}>
+      <BookingPage />
+    </Suspense>
   );
 }
